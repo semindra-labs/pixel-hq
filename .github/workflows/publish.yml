@@ -10,20 +10,21 @@ on:
 
 permissions:
   contents: write
+  id-token: write # lets Open VSX verify this workflow (trusted publishing)
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    # Each publish step runs only when its token secret is set.
+    # The Marketplace step runs only when VSCE_PAT is set. Open VSX needs no token:
+    # this workflow is registered there as the trusted publisher.
     env:
       VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      OVSX_PAT: ${{ secrets.OVSX_PAT }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci
@@ -47,8 +48,7 @@ jobs:
         run: npx vsce publish --packagePath pixel-hq.vsix
 
       - name: Publish to Open VSX
-        if: env.OVSX_PAT != ''
-        run: npx ovsx publish pixel-hq.vsix
+        run: npx --yes ovsx publish pixel-hq.vsix --trusted-publishing
 
       - name: Attach .vsix to a GitHub release
         if: startsWith(github.ref, 'refs/tags/')
