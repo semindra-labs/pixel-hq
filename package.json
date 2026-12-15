@@ -7,12 +7,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anujasBL/pixel-hq.git"
+    "url": "https://github.com/semindra-labs/pixel-hq.git"
   },
   "bugs": {
-    "url": "https://github.com/anujasBL/pixel-hq/issues"
+    "url": "https://github.com/semindra-labs/pixel-hq/issues"
   },
-  "homepage": "https://github.com/anujasBL/pixel-hq#readme",
+  "homepage": "https://github.com/semindra-labs/pixel-hq#readme",
   "engines": {
     "vscode": "^1.90.0"
   },

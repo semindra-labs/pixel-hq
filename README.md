@@ -10,7 +10,7 @@ needs your approval, and heads back to the lounge when it's done.
 > optional: **Precise status** adds hooks to `~/.claude/settings.json`, after saving a backup, and you can
 > remove them with one command. [Details below](#what-it-reads-and-changes).
 
-[Source on GitHub](https://github.com/anujasBL/pixel-hq) · [Report an issue](https://github.com/anujasBL/pixel-hq/issues) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=semindra-labs.pixel-hq) · [Open VSX](https://open-vsx.org/extension/semindra-labs/pixel-hq) (Cursor, Windsurf, VSCodium)
+[Source on GitHub](https://github.com/semindra-labs/pixel-hq) · [Report an issue](https://github.com/semindra-labs/pixel-hq/issues) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=semindra-labs.pixel-hq) · [Open VSX](https://open-vsx.org/extension/semindra-labs/pixel-hq) (Cursor, Windsurf, VSCodium)
 
 [![Pixel HQ in 20 seconds: agents at work, a teammate called by paper plane, a rocket on every push, confetti when tests pass and hoops in the lounge](docs/media/pixel-hq-launch.gif)](docs/media/pixel-hq-launch.mp4)
 
