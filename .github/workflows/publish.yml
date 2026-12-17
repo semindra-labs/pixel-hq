@@ -10,15 +10,14 @@ on:
 
 permissions:
   contents: write
-  id-token: write # lets Open VSX verify this workflow (trusted publishing)
+  id-token: write # lets both registries verify this workflow (trusted publishing)
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    # The Marketplace step runs only when VSCE_PAT is set. Open VSX needs no token:
-    # this workflow is registered there as the trusted publisher.
-    env:
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+    # No tokens needed: this repository and workflow file name are registered as the
+    # trusted publisher on both registries. Renaming this file breaks publishing.
+    # --skip-duplicate makes it safe to re-run when only one registry succeeded.
     steps:
       - uses: actions/checkout@v4
 
@@ -44,11 +43,11 @@ jobs:
           npx vsce package --out pixel-hq.vsix
 
       - name: Publish to VS Code Marketplace
-        if: env.VSCE_PAT != ''
-        run: npx vsce publish --packagePath pixel-hq.vsix
+        # --oidc needs vsce 4; package.json still has 3.x
+        run: npx --yes @vscode/vsce@4.1.1 publish --packagePath pixel-hq.vsix --oidc --skip-duplicate
 
       - name: Publish to Open VSX
-        run: npx --yes ovsx publish pixel-hq.vsix --trusted-publishing
+        run: npx --yes ovsx@1.5.0 publish pixel-hq.vsix --trusted-publishing --skip-duplicate
 
       - name: Attach .vsix to a GitHub release
         if: startsWith(github.ref, 'refs/tags/')
