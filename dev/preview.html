@@ -98,7 +98,7 @@
   // Fake extension host: answers the webview like the real extension would.
   const fake = { agents: [] };
   const SKILLS = ['implement-feature', 'quality-gate', 'anthropic-skills:xlsx', 'commit-changes', 'approve-spec'];
-  const RULES = ['TPS/CLAUDE.md', 'bourque-code-quality', 'bourque-security-and-secrets', 'claude-no-auto-commit', 'database', 'prompting-guide', 'bourque-dotnet-testing', 'external-api-client', 'dotnet/README.md', 'bourque-agent-governance', 'bourque-spec-driven-methodology', 'claude-delegation-and-routing', 'bourque-documentation-standards', 'memory/MEMORY.md'];
+  const RULES = ['web/CLAUDE.md', 'team-code-quality', 'team-security-and-secrets', 'claude-no-auto-commit', 'database', 'prompting-guide', 'team-dotnet-testing', 'external-api-client', 'dotnet/README.md', 'team-agent-governance', 'team-spec-driven-methodology', 'claude-delegation-and-routing', 'team-documentation-standards', 'memory/MEMORY.md'];
   let n = 0;
   const STATES = [
     { status: 'tool', activity: 'type', icon: 'edit', label: 'Editing', detail: 'agentManager.ts' },
@@ -133,7 +133,7 @@
       rules: RULES.slice(0, (i * 4) % 14).map((name) => ({ name, kind: name.includes('/') ? 'project' : 'rule', path: '.claude/rules/' + name + '.md', last: Date.now() })),
       events: [],
       mcp: MCP_USE.slice(0, (i + 1) % 5).map((m, k) => ({ ...m, last: Date.now() - k * 1000 })),
-      title: ['Add a printer to the office', 'Wallet transaction log', 'Fix flaky login test', 'Upgrade Angular to v20', 'Write the release notes', 'Tidy the pipelines'][i % 6],
+      title: ['Add a printer to the office', 'Add search to the menu', 'Fix flaky login test', 'Upgrade Angular to v20', 'Write the release notes', 'Tidy the pipelines'][i % 6],
       todos: i % 3 === 0 ? [
         { text: 'Read how equipment is drawn', status: 'done' },
         { text: 'Draw the printer sprite', status: 'done' },
@@ -143,7 +143,7 @@
       ] : [],
       delegations: i % 3 === 1 ? [
         { id: 'd1', task: 'Review the fix', agent: 'code-reviewer', status: 'done', at: Date.now() - 60000 },
-        { id: 'd2', task: 'Fetch WI-44177 title and status', status: 'active', at: Date.now() },
+        { id: 'd2', task: 'Fetch WI-1234 title and status', status: 'active', at: Date.now() },
         { id: 'd3', task: 'Security review of log changes', status: 'failed', at: Date.now() },
       ] : [],
       receipt: i % 2 === 0 ? { at: Date.now() - 90_000, added: 57, removed: 12, files: [
@@ -172,11 +172,11 @@
         sendInit();
         for (let i = 0; i < 6; i++) fake.agents.push(makeAgent(n++, i));
         fake.agents[0].subagents = [
-          { id: 's1', name: 'azure devops agent', agentType: 'acme-azure-devops-agent', task: 'Fetch WI-44177 title and status', status: 'tool', activity: 'read', icon: 'mcp', label: 'azure-devops', detail: 'wit work item', server: 'azure-devops' },
+          { id: 's1', name: 'azure devops agent', agentType: 'acme-azure-devops-agent', task: 'Fetch WI-1234 title and status', status: 'tool', activity: 'read', icon: 'mcp', label: 'azure-devops', detail: 'wit work item', server: 'azure-devops' },
           { id: 's2', name: 'security reviewer', agentType: 'acme-security-reviewer', task: 'Security review of log changes', status: 'tool', activity: 'read', icon: 'search', label: 'Searching', detail: 'token' },
         ];
-        fake.agents[1].agentType = 'acme-jpm-api-agent';
-        fake.agents[1].name = 'jpm api agent';
+        fake.agents[1].agentType = 'acme-api-integrator';
+        fake.agents[1].name = 'api integrator';
         sendRoster();
         sendAgents();
       }
@@ -184,7 +184,7 @@
         post({ type: 'agentDefs', folder: m.folder, agents: [
           { name: 'acme-azure-devops-agent', label: 'azure devops agent', description: 'Azure DevOps work items, PRs and pipelines', scope: 'project' },
           { name: 'acme-code-reviewer', label: 'code reviewer', description: 'Reviews .NET and Angular changes', scope: 'project' },
-          { name: 'acme-jpm-api-agent', label: 'jpm api agent', description: 'JPM API integration specialist', scope: 'project' },
+          { name: 'acme-api-integrator', label: 'api integrator', description: 'Connects to outside APIs', scope: 'project' },
           { name: 'devops-sprint-planner', label: 'devops sprint planner', description: 'Plans DevOps sprints', scope: 'user' },
         ] });
       }
@@ -300,9 +300,9 @@
   }
   fake.officeName = 'pixel-hq';
   function sendInit() { post({ type: 'init', folders: [{ name: 'pixel-hq', path: 'D:/Sample Repos/pixel-hq' }], features: window.previewFeatures, numbers: window.previewNumbers, hooks: false, slashCommand: !!fake.slashCommand, officeName: fake.officeName, orientation: fake.orientation || sessionStorage.getItem('orientation') || 'auto' }); }
-  const ROSTER_NAMES = ['angular-dev', 'angular-styling', 'azure-devops-agent', 'bizlogic-documenter', 'code-reviewer', 'database-expert', 'devextreme-expert', 'devops-agent', 'dotnet-analyser', 'dotnet-backend', 'jpm-api-agent', 'qa-engineer', 'release-doc-generator', 'release-handoff', 'release-notes', 'security-reviewer', 'solution-architect', 'solution-documenter', 'sonar-fixer', 'spec-author', 'trd-analyst', 'ui-designer', 'unit-test-writer', 'wiki-writer'];
+  const ROSTER_NAMES = ['angular-dev', 'angular-styling', 'azure-devops-agent', 'bizlogic-documenter', 'code-reviewer', 'database-expert', 'devextreme-expert', 'devops-agent', 'dotnet-analyser', 'dotnet-backend', 'api-integrator', 'qa-engineer', 'release-doc-generator', 'release-handoff', 'release-notes', 'security-reviewer', 'solution-architect', 'solution-documenter', 'sonar-fixer', 'spec-author', 'trd-analyst', 'ui-designer', 'unit-test-writer', 'wiki-writer'];
   // Generated by src/agents.ts assignDepartments() for the names above. "Departments" toggles them.
-  const DEPTS = [{"id":"dev","name":"Dev","color":"#4f86f7","members":["acme-angular-dev","acme-database-expert","acme-dotnet-analyser","acme-dotnet-backend","acme-jpm-api-agent"]},{"id":"qa","name":"QA","color":"#36b979","members":["acme-code-reviewer","acme-qa-engineer","acme-security-reviewer","acme-sonar-fixer","acme-unit-test-writer"]},{"id":"ba","name":"BA","color":"#f2a33c","members":["acme-bizlogic-documenter","acme-solution-architect","acme-spec-author","acme-trd-analyst"]},{"id":"ui","name":"UI & UX","color":"#ee6fa0","members":["acme-angular-styling","acme-devextreme-expert","acme-ui-designer"]},{"id":"support","name":"Support","color":"#a56ee8","members":["acme-azure-devops-agent","acme-devops-agent","acme-release-doc-generator","acme-release-handoff","acme-release-notes","acme-solution-documenter","acme-wiki-writer","devops-sprint-planner"]}];
+  const DEPTS = [{"id":"dev","name":"Dev","color":"#4f86f7","members":["acme-angular-dev","acme-database-expert","acme-dotnet-analyser","acme-dotnet-backend","acme-api-integrator"]},{"id":"qa","name":"QA","color":"#36b979","members":["acme-code-reviewer","acme-qa-engineer","acme-security-reviewer","acme-sonar-fixer","acme-unit-test-writer"]},{"id":"ba","name":"BA","color":"#f2a33c","members":["acme-bizlogic-documenter","acme-solution-architect","acme-spec-author","acme-trd-analyst"]},{"id":"ui","name":"UI & UX","color":"#ee6fa0","members":["acme-angular-styling","acme-devextreme-expert","acme-ui-designer"]},{"id":"support","name":"Support","color":"#a56ee8","members":["acme-azure-devops-agent","acme-devops-agent","acme-release-doc-generator","acme-release-handoff","acme-release-notes","acme-solution-documenter","acme-wiki-writer","devops-sprint-planner"]}];
   let deptsOn = true;
   const deptOf = (name) => (DEPTS.find((d) => d.members.includes(name)) || {}).id;
   function sendRoster() {

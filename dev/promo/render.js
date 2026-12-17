@@ -28,7 +28,6 @@ async function office(browser, season, hour, w, h) {
   });
   await page.goto(pathToFileURL(path.join(ROOT, 'dev/preview.html')).href);
   await wait(5000); // it may still reload once to fit the window
-  await page.evaluate('fake.agents[1].name = "api agent"; sendAgents()');
   for (const [id, want] of [['seasonBtn', season], ['hourBtn', hour]]) {
     for (let i = 0; i < 30; i++) {
       const text = await page.$eval('#' + id, (b) => b.textContent);

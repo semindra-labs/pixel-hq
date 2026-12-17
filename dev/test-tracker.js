@@ -126,7 +126,7 @@ assert.deepStrictEqual(tr.events.map((e) => `${e.kind}:${e.name}`), ['skill:dail
 
 // agent names
 const { agentLabel, teamPrefix, isSafeAgentName } = require('../out/agents');
-const team = ['acme-azure-devops-agent', 'acme-code-reviewer', 'acme-jpm-api-agent', 'devops-sprint-planner'];
+const team = ['acme-azure-devops-agent', 'acme-code-reviewer', 'acme-api-integrator', 'devops-sprint-planner'];
 assert.strictEqual(teamPrefix(team), 'acme-');
 assert.strictEqual(teamPrefix(['acme-a', 'acme-b']), undefined, 'two agents are not a team prefix');
 assert.strictEqual(agentLabel('acme-azure-devops-agent', team), 'azure devops agent');
@@ -274,7 +274,7 @@ console.log('chunked writes: ok');
   assert.strictEqual(id('wiki-writer', '', 'QA'), 'qa'); // front matter wins
   assert.strictEqual(classifyAgent({ name: 'qa-engineer' }, 'Platform').name, 'Platform'); // setting wins
 
-  const names = ['angular-dev', 'angular-styling', 'azure-devops-agent', 'bizlogic-documenter', 'code-reviewer', 'database-expert', 'devextreme-expert', 'devops-agent', 'dotnet-analyser', 'dotnet-backend', 'jpm-api-agent', 'qa-engineer', 'release-doc-generator', 'release-handoff', 'release-notes', 'security-reviewer', 'solution-architect', 'solution-documenter', 'sonar-fixer', 'spec-author', 'trd-analyst', 'ui-designer', 'unit-test-writer', 'wiki-writer'];
+  const names = ['angular-dev', 'angular-styling', 'azure-devops-agent', 'bizlogic-documenter', 'code-reviewer', 'database-expert', 'devextreme-expert', 'devops-agent', 'dotnet-analyser', 'dotnet-backend', 'api-integrator', 'qa-engineer', 'release-doc-generator', 'release-handoff', 'release-notes', 'security-reviewer', 'solution-architect', 'solution-documenter', 'sonar-fixer', 'spec-author', 'trd-analyst', 'ui-designer', 'unit-test-writer', 'wiki-writer'];
   const { departments, byAgent } = assignDepartments(names.map((name) => ({ name })), 5);
   assert.deepStrictEqual(departments.map((d) => d.name), ['Dev', 'QA', 'BA', 'UI & UX', 'Support']);
   assert.strictEqual(byAgent.get('security-reviewer'), 'qa'); // Security folded into QA
