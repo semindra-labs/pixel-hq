@@ -55,3 +55,21 @@ jobs:
         with:
           files: pixel-hq.vsix
           generate_release_notes: true
+
+      - name: Check both stores serve this version
+        # --skip-duplicate also passes when nothing was uploaded, so look at the stores themselves.
+        # The Marketplace takes a few minutes to validate a new version.
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          QUERY='{"filters":[{"criteria":[{"filterType":7,"value":"semindra-labs.pixel-hq"}]}],"flags":1}'
+          for attempt in $(seq 1 30); do
+            MARKET="$(curl -s -X POST https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery \
+              -H 'Content-Type: application/json' -H 'Accept: application/json;api-version=7.2-preview.1' \
+              -d "$QUERY" | jq -r --arg v "$VERSION" 'any(.results[0].extensions[0].versions[]?; .version == $v)' || true)"
+            OPENVSX="$(curl -s -o /dev/null -w '%{http_code}' "https://open-vsx.org/api/semindra-labs/pixel-hq/$VERSION" || true)"
+            echo "Attempt $attempt: Marketplace has $VERSION: ${MARKET:-no answer}, Open VSX answered $OPENVSX"
+            if [ "$MARKET" = "true" ] && [ "$OPENVSX" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "::error::$VERSION is not live on both stores"
+          exit 1
