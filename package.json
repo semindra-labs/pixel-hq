@@ -1,8 +1,8 @@
 {
   "name": "pixel-hq",
-  "displayName": "Pixel HQ for Claude Code",
-  "description": "A pixel-art office where your Claude Code agents come to life as animated characters.",
-  "version": "0.21.2",
+  "displayName": "Pixel HQ - Pixel Art Office for Claude Code Agents",
+  "description": "Watch your Claude Code agents work in a pixel-art office. See who is busy or needs approval, launch and message agents, and follow subagents, MCP calls and tests. Runs locally, no telemetry.",
+  "version": "0.22.0",
   "publisher": "semindra-labs",
   "license": "MIT",
   "repository": {
@@ -17,23 +17,34 @@
     "vscode": "^1.90.0"
   },
   "categories": [
+    "AI",
     "Visualization",
     "Other"
   ],
   "keywords": [
     "claude",
     "claude code",
+    "claude agents",
+    "claude code agents",
     "anthropic",
     "agents",
     "ai agents",
+    "pixel office",
+    "pixel art",
     "subagents",
     "multi-agent",
     "agent monitor",
+    "agent dashboard",
+    "agent office",
+    "session monitor",
     "mcp",
     "hooks",
+    "notifications",
     "dashboard",
+    "visualization",
     "productivity",
-    "pixel art",
+    "vibe coding",
+    "cursor",
     "ai"
   ],
   "icon": "media/icon.png",
@@ -399,7 +410,65 @@
           "description": "Context window size in tokens for the context meter. 0 = automatic (200k, or 1M for [1m] models / when usage exceeds 200k)."
         }
       }
-    }
+    },
+    "walkthroughs": [
+      {
+        "id": "getStarted",
+        "title": "Get started with Pixel HQ",
+        "description": "Open the office and put your Claude Code agents to work.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open the office",
+            "description": "Pixel HQ lives in the bottom panel, next to Terminal. Claude Code sessions for this workspace walk in on their own.\n[Show Office](command:pixelOffice.show)\nTip: drag its tab into the side bar to keep it beside your code.",
+            "media": {
+              "image": "media/walkthrough/office.png",
+              "altText": "The pixel-art office with agents at their desks and in the lounge"
+            },
+            "completionEvents": [
+              "onCommand:pixelOffice.show",
+              "onView:pixelOffice.view"
+            ]
+          },
+          {
+            "id": "launch",
+            "title": "Launch an agent",
+            "description": "Pick a character, a name and a folder. A terminal opens running Claude Code. This needs the `claude` command in your terminal.\n[New Claude Agent](command:pixelOffice.newAgent)",
+            "media": {
+              "image": "media/walkthrough/agents.png",
+              "altText": "Agents working at their desks"
+            },
+            "completionEvents": [
+              "onCommand:pixelOffice.newAgent"
+            ]
+          },
+          {
+            "id": "hooks",
+            "title": "Optional: know exactly when you are needed",
+            "description": "Without hooks, Pixel HQ guesses when an agent is waiting for approval. Precise status adds small Claude Code hooks to `~/.claude/settings.json`, after saving a backup. You can remove them with one command.\n[Install Hooks](command:pixelOffice.installHooks)",
+            "media": {
+              "image": "media/walkthrough/agents.png",
+              "altText": "An agent raising a flag for approval"
+            },
+            "completionEvents": [
+              "onCommand:pixelOffice.installHooks"
+            ]
+          },
+          {
+            "id": "layout",
+            "title": "Make it yours",
+            "description": "Choose team tables, a bullpen, desks or cubicles.\n[Change Office Layout](command:pixelOffice.changeLayout)",
+            "media": {
+              "image": "media/walkthrough/office.png",
+              "altText": "The whole office"
+            },
+            "completionEvents": [
+              "onCommand:pixelOffice.changeLayout"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "scripts": {
     "compile": "tsc -p ./",

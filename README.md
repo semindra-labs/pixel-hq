@@ -5,16 +5,16 @@ Agents waiting for you relax in the **lounge**; when you give one a task it hurr
 in the office, types while editing or running commands, reads while searching, raises a flag when it
 needs your approval, and heads back to the lounge when it's done.
 
+[![Pixel HQ in 20 seconds: agents at work, a teammate called by paper plane, a rocket on every push, confetti when tests pass and hoops in the lounge](docs/media/pixel-hq-launch.gif)](docs/media/pixel-hq-launch.mp4)
+
+**Pixel HQ in 20 seconds.** [Watch it with sound](docs/media/pixel-hq-launch.mp4) (MP4, 8 MB).
+
 > **Private by design.** Pixel HQ makes no network requests and sends nothing anywhere. It only reads the
 > Claude Code session files already on your machine. The one change it makes outside its own folder is
 > optional: **Precise status** adds hooks to `~/.claude/settings.json`, after saving a backup, and you can
 > remove them with one command. [Details below](#what-it-reads-and-changes).
 
 [Source on GitHub](https://github.com/semindra-labs/pixel-hq) · [Report an issue](https://github.com/semindra-labs/pixel-hq/issues) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=semindra-labs.pixel-hq) · [Open VSX](https://open-vsx.org/extension/semindra-labs/pixel-hq) (Cursor, Windsurf, VSCodium)
-
-[![Pixel HQ in 20 seconds: agents at work, a teammate called by paper plane, a rocket on every push, confetti when tests pass and hoops in the lounge](docs/media/pixel-hq-launch.gif)](docs/media/pixel-hq-launch.mp4)
-
-**Pixel HQ in 20 seconds.** [Watch it with sound](docs/media/pixel-hq-launch.mp4) (MP4, 8 MB).
 
 ![Pixel HQ: agents at work in the office while others relax in the lounge](docs/media/overview.gif)
 
@@ -38,6 +38,9 @@ install it from [Open VSX](https://open-vsx.org/extension/semindra-labs/pixel-hq
    so the office knows exactly when an agent is waiting for your approval (see [below](#precise-status-optional-hooks)).
 
 Tip: drag the **Pixel HQ** tab into the side bar if you'd rather have the office beside your code.
+
+Enjoying the office? [Rate it on the Marketplace](https://marketplace.visualstudio.com/items?itemName=semindra-labs.pixel-hq&ssr=false#review-details)
+or star the [GitHub repo](https://github.com/semindra-labs/pixel-hq). It helps other Claude Code users find it.
 
 ## Features at a glance
 
