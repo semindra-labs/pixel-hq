@@ -2,7 +2,7 @@
   "name": "pixel-hq",
   "displayName": "Pixel HQ - Pixel Art Office for Claude Code Agents",
   "description": "Watch your Claude Code agents work in a pixel-art office. See who is busy or needs approval, launch and message agents, and follow subagents, MCP calls and tests. Runs locally, no telemetry.",
-  "version": "0.22.0",
+  "version": "1.0.0",
   "publisher": "semindra-labs",
   "license": "MIT",
   "repository": {
