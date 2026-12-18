@@ -685,8 +685,8 @@
   };
   /** Claude Code has the /pixel-hq command from this extension. */
   let slashCommand = false;
-  /** Number settings (pixelOffice.<key>), sent with 'init': volume 0-100, minutes a lead waits at its desk for work. */
-  const numbers = { volume: 70, leadWaitMinutes: 5 };
+  /** Number settings (pixelOffice.<key>), sent with 'init': volume 0-100, minutes a lead waits at its desk for work, frames a second. */
+  const numbers = { volume: 70, leadWaitMinutes: 5, frameRate: 30 };
   let agents = [];
   let roster = []; // custom agents from .claude/agents: [{ name, label, description, scope, folder, dept }]
   let departments = []; // [{ id, name, color, members }], one per desk column, left to right
@@ -4477,9 +4477,10 @@
     { key: 'actionTones', name: 'Action tones', desc: 'Calls, reports, commits, pushes and test results' },
     { key: 'music', name: 'Background music', desc: 'A quiet lo-fi loop' },
     { section: 'Office' },
+    { key: 'frameRate', kind: 'choice', name: 'Frame rate', desc: 'Lower uses less CPU. Nothing is drawn while the office is hidden' },
     { key: 'speechBubbles', name: 'Speech bubbles', desc: '“Hey devops agent, I need you!”, “I’m done ✓”…' },
     { key: 'leadTable', name: 'Leads table', desc: 'Session leads sit together at their own table' },
-    { key: 'leadWaitMinutes', kind: 'leadWait', name: 'Lead waits for more work', desc: 'Stays at the desk after finishing, then takes a coffee break' },
+    { key: 'leadWaitMinutes', kind: 'choice', name: 'Lead waits for more work', desc: 'Stays at the desk after finishing, then takes a coffee break' },
     { key: 'dayNight', name: 'Day and night', desc: 'Sky and lights follow your clock' },
     { key: 'effects', name: 'Paper planes, rockets and confetti', desc: 'Calls, reports and pushes fly across the office; passing tests get confetti' },
     { key: 'pet', name: 'Office cat', desc: 'Pixel wanders, naps and cheers when tests pass' },
@@ -4521,7 +4522,7 @@
       }
     }
   }
-  const menuSig = () => JSON.stringify(features) + '|' + numbers.leadWaitMinutes + '|' + slashCommand;
+  const menuSig = () => JSON.stringify(features) + '|' + numbers.leadWaitMinutes + '|' + numbers.frameRate + '|' + slashCommand;
   let renderedMenuSig = '';
   function renderSettingsMenu() {
     renderedMenuSig = menuSig();
@@ -4586,9 +4587,13 @@
     settingsMenu.appendChild(all);
   }
 
-  const LEAD_WAITS = [0, 1, 2, 5, 10, 15, 30];
+  /** The choices in each drop-down row, and how each reads. */
+  const CHOICES = {
+    leadWaitMinutes: { values: [0, 1, 2, 5, 10, 15, 30], label: (m) => (m === 0 ? 'Off' : m + ' min') },
+    frameRate: { values: [15, 30, 60], label: (n) => n + ' fps' },
+  };
 
-  /** A settings row with a slider (volume) or a choice of minutes (lead wait) instead of a switch. */
+  /** A settings row with a slider (volume) or a drop-down (lead wait, frame rate) instead of a switch. */
   function numberRow(item) {
     const row = document.createElement('div');
     row.className = 'feature-row number-row' + (item.kind === 'volume' && features.muted ? ' dim' : '');
@@ -4615,18 +4620,19 @@
       });
       slider.addEventListener('click', (e) => e.stopPropagation());
     } else {
-      const cur = numbers.leadWaitMinutes;
-      const opts = LEAD_WAITS.includes(cur) ? LEAD_WAITS : [...LEAD_WAITS, cur].sort((a, b) => a - b);
+      const { values, label } = CHOICES[item.key];
+      const cur = numbers[item.key];
+      const opts = values.includes(cur) ? values : [...values, cur].sort((a, b) => a - b);
       row.innerHTML =
         text +
         `<select class="number-select" aria-label="${escapeHtml(item.name)}">${opts
-          .map((m) => `<option value="${m}"${m === cur ? ' selected' : ''}>${m === 0 ? 'Off' : m + ' min'}</option>`)
+          .map((m) => `<option value="${m}"${m === cur ? ' selected' : ''}>${label(m)}</option>`)
           .join('')}</select>`;
       const sel = row.querySelector('select');
       sel.addEventListener('click', (e) => e.stopPropagation());
       sel.addEventListener('change', () => {
-        numbers.leadWaitMinutes = Number(sel.value);
-        vscode.postMessage({ type: 'setNumber', key: 'leadWaitMinutes', value: numbers.leadWaitMinutes });
+        numbers[item.key] = Number(sel.value);
+        vscode.postMessage({ type: 'setNumber', key: item.key, value: numbers[item.key] });
       });
     }
     return row;
@@ -5526,6 +5532,9 @@
         seasonSetting = String(m.season || 'auto');
         refreshSeason();
         applyFeatures();
+        break;
+      case 'visible':
+        shown = m.visible !== false;
         break;
       case 'showChat':
         if (m.id) openChat(String(m.id));
@@ -7186,8 +7195,24 @@
   // ------------------------------------------------------------------ main loop
 
   let last = now();
+  let drawnAt = 0;
+  /** False while the office's panel is hidden (the extension says so): then nothing is drawn. */
+  let shown = true;
   function frame() {
     const t = now();
+    if (!shown || document.hidden) {
+      // Hidden: no drawing and no moving. Look again twice a second.
+      last = t;
+      setTimeout(() => requestAnimationFrame(frame), 500);
+      return;
+    }
+    // Draw at most numbers.frameRate times a second, whatever the screen's refresh rate.
+    const gap = 1000 / Math.max(10, Math.min(60, numbers.frameRate || 30));
+    if (t - drawnAt < gap - 3) {
+      requestAnimationFrame(frame);
+      return;
+    }
+    drawnAt = t - drawnAt < 2 * gap ? drawnAt + gap : t;
     const dt = Math.min(0.1, (t - last) / 1000);
     last = t;
 

@@ -84,7 +84,8 @@
   /** Build a sprite: draw(R) paints with R(x, y, w, h, colour) inside a 1px margin, then outline. */
   function build(w, h, draw, outlineColor) {
     const c = makeCanvas(w + 2, h + 2);
-    const g = c.getContext('2d');
+    // outline() reads the pixels back: on a GPU canvas each read stalls the frame for milliseconds.
+    const g = c.getContext('2d', { willReadFrequently: outlineColor !== null });
     const R = (x, y, ww, hh, col) => {
       g.fillStyle = col;
       g.fillRect(x + 1, y + 1, ww, hh);

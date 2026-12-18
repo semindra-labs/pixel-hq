@@ -594,6 +594,7 @@ that it is visible every few seconds; a report older than 12 s counts as gone).
 | `pixelOffice.muted` | `false` | Mute every sound (the speaker button) |
 | `pixelOffice.volume` | `70` | Volume of every sound, 0 to 100 (slider in the ⚙ menu, or scroll over the speaker) |
 | `pixelOffice.leadWaitMinutes` | `5` | Minutes a lead waits at its desk for more work before a coffee break; `0` = straight to the lounge |
+| `pixelOffice.frameRate` | `30` | Frames a second: `15`, `30` or `60`. Lower uses less CPU; nothing is drawn while the office is hidden |
 | `pixelOffice.actionTones` | `true` | Tones for calls, reports, commits, pushes, compaction and tests |
 | `pixelOffice.music` | `false` | Quiet generated lo-fi background music |
 | `pixelOffice.speechBubbles` | `true` | Speech bubbles ("Hey devops agent, I need you!", "I'm done ✓") |

@@ -70,6 +70,7 @@ async function setOfficeFeature(key: string, on: boolean): Promise<void> {
 const OFFICE_NUMBERS: Record<string, [number, number, number]> = {
   volume: [70, 0, 100],
   leadWaitMinutes: [5, 0, 60],
+  frameRate: [30, 10, 60],
 };
 
 function officeNumbers(): Record<string, number> {
@@ -447,6 +448,8 @@ class OfficeViewProvider implements vscode.WebviewViewProvider, vscode.WebviewPa
     const config = vscode.workspace.getConfiguration('pixelOffice');
     const on = this.hostVisible && config.get<boolean>('approveFromOffice', false) && hooksInstalled();
     writeOfficePresence(on, Math.max(5, Math.min(110, config.get<number>('approvalWaitSeconds', 30))));
+    // A hidden office draws nothing, to save CPU.
+    this.post({ type: 'visible', visible: this.hostVisible });
   }
 
   private updateTitle(): void {

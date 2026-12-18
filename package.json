@@ -2,7 +2,7 @@
   "name": "pixel-hq",
   "displayName": "Pixel HQ - Pixel Art Office for Claude Code Agents",
   "description": "Watch your Claude Code agents work in a pixel-art office. See who is busy or needs approval, launch and message agents, and follow subagents, MCP calls and tests. Runs locally, no telemetry.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "semindra-labs",
   "license": "MIT",
   "repository": {
@@ -297,6 +297,12 @@
           "minimum": 0,
           "maximum": 60,
           "description": "After a session lead finishes its work, it stays at its desk this many minutes, waving for more work. With nothing new by then it goes to the lounge for a coffee break. 0 = straight to the lounge."
+        },
+        "pixelOffice.frameRate": {
+          "type": "number",
+          "enum": [15, 30, 60],
+          "default": 30,
+          "description": "How many times a second the office is drawn. Lower uses less CPU. Nothing is drawn while the office is hidden."
         },
         "pixelOffice.notifications": {
           "type": "string",

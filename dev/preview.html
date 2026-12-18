@@ -42,7 +42,7 @@
   document.body.dataset.layout = sessionStorage.getItem('layout') || 'teamTables';
   document.body.dataset.orientation = sessionStorage.getItem('orientation') || 'auto';
   window.previewFeatures = Object.assign({ muted: false, sound: false, actionTones: true, music: false, speechBubbles: true, leadTable: true, dayNight: true, effects: true, showExternalSessions: true, approveFromOffice: true }, JSON.parse(sessionStorage.getItem('features') || '{}'));
-  window.previewNumbers = Object.assign({ volume: 70, leadWaitMinutes: 5 }, JSON.parse(sessionStorage.getItem('numbers') || '{}'));
+  window.previewNumbers = Object.assign({ volume: 70, leadWaitMinutes: 5, frameRate: 30 }, JSON.parse(sessionStorage.getItem('numbers') || '{}'));
   document.body.dataset.host = sessionStorage.getItem('host') || 'panel';
   document.body.dataset.leadTable = window.previewFeatures.leadTable ? 'on' : 'off';
 </script>
